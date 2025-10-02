@@ -1,0 +1,27 @@
+# Dockerfile.kali
+FROM kalilinux/kali-rolling
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Atualiza e instala um conjunto útil de ferramentas (ajuste à vontade)
+RUN apt-get update && apt-get -y dist-upgrade && \
+    apt-get install -y --no-install-recommends \
+      kali-linux-headless \
+      bash-completion git curl wget vim nano tmux zsh \
+      iproute2 iputils-ping net-tools dnsutils traceroute nmap \
+      openvpn wireguard-tools \
+      gobuster seclists feroxbuster amass \
+      nuclei sqlmap hydra \
+      john hashcat \
+      python3 python3-pip \
+      metasploit-framework \
+      wireshark-cli \
+      jq unzip zip \
+      build-essential \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Diretórios úteis para você sincronizar do host (persistência de wordlists, relatórios etc.)
+RUN mkdir -p /root/data /root/tools /root/reports
+
+# Shell padrão
+CMD ["/bin/bash"]
